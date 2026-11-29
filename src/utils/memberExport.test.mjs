@@ -19,6 +19,7 @@ describe("toMemberRow", () => {
     assert.equal(row.Tier, "Gold");
     assert.equal(row["Patreon Last Checked"], "2026-11-20");
     assert.equal(row["Account Created"], "2026-01-05");
+    assert.equal(row["Promotional emails"], "No");
   });
 
   it("describes a manual PRO member with an end date", () => {
@@ -37,6 +38,11 @@ describe("toMemberRow", () => {
     assert.equal(free["Email Verified"], "No");
     assert.equal(free["Account Created"], "");
   });
+});
+
+it("exports whether the member agreed to promotional emails", () => {
+  assert.equal(toMemberRow({ email: "y@x.com", marketingOptIn: true, marketingOptInAt: "2026-11-01T00:00:00.000Z" })["Promotional emails"], "Yes");
+  assert.equal(toMemberRow({ email: "n@x.com", marketingOptIn: false, marketingOptInAt: null })["Promotional emails"], "No");
 });
 
 it("Early Access members export as Ad-free, PRO tiers as PRO", () => {

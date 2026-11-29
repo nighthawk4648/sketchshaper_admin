@@ -136,6 +136,9 @@ const MemberDetail = () => {
             <SignInBadges methods={member.signInMethods} />
           </Row>
           <Row label="Account created">{formatDate(member.createdAt, true)}</Row>
+          <Row label="Promotional emails">
+            {member.marketingOptIn ? `Yes (since ${formatDate(member.marketingOptInAt)})` : "No"}
+          </Row>
         </Card>
 
         <Card title="Patreon">

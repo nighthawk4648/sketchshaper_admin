@@ -24,5 +24,6 @@ export const toMemberRow = (m) => ({
   // A Polar plan renews by itself, so it only has an end date once it is cancelled
   "Access Until": m.proSource === "manual" ? day(m.accessUntil) : m.proSource === "polar" && m.polar?.cancelsAtPeriodEnd ? day(m.polar.renewsAt) : "",
   "Patreon Last Checked": day(m.patreon?.lastVerifiedAt),
+  "Promotional emails": m.marketingOptIn ? "Yes" : "No",
   "Account Created": day(m.createdAt),
 });

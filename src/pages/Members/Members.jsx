@@ -19,6 +19,7 @@ const FILTERS = [
   { key: "polar", label: "Polar" },
   { key: "manual", label: "Set by hand" },
   { key: "blocked", label: "Blocked" },
+  { key: "emails", label: "Agreed to emails" },
 ];
 
 const Members = () => {
@@ -116,6 +117,7 @@ const Members = () => {
                   <th className="py-3 px-4">Member</th>
                   <th className="py-3 px-4">Signs in with</th>
                   <th className="py-3 px-4">Access</th>
+                  <th className="py-3 px-4">Emails</th>
                   <th className="py-3 px-4">Patreon last checked</th>
                   <th className="py-3 px-4">Account created</th>
                 </tr>
@@ -144,6 +146,15 @@ const Members = () => {
                       <div className="text-[11px] text-slate-500 mt-1">
                         <AccessDetail member={m} />
                       </div>
+                    </td>
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      {m.marketingOptIn ? (
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">
+                          Emails ✓
+                        </span>
+                      ) : (
+                        <span className="text-xs text-slate-400">No</span>
+                      )}
                     </td>
                     <td className="py-3 px-4 whitespace-nowrap text-xs text-slate-500">
                       {m.patreon ? formatDate(m.patreon.lastVerifiedAt, true) : "—"}

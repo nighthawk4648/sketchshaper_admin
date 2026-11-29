@@ -617,10 +617,11 @@ const AssetsForm = ({ id, data, refetch }) => {
     if (createdAsset?.id && !activeId) {
       setActiveId(createdAsset.id);
       setAssetId(createdAsset.id);
+      // Keep the router's own history data (not null) and use the real edit route, so a refresh opens this asset
       window.history.replaceState(
-        null,
+        window.history.state,
         "",
-        `/admin/assets/edit/${createdAsset.id}`,
+        `/admin/assets/${createdAsset.id}/edit`,
       );
     }
 

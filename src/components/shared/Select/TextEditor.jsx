@@ -29,7 +29,7 @@ const TextEditor = ({ name, control, errors, required }) => {
   const editorConfig = {
     // Plugins
     plugins:
-      "preview importcss searchreplace autolink autosave save directionality code visualblocks visualchars fullscreen image link media template codesample table charmap pagebreak nonbreaking anchor insertdatetime advlist lists wordcount help charmap quickbars emoticons accordion",
+      "preview importcss searchreplace autolink autosave save directionality code visualblocks visualchars fullscreen image link media codesample table charmap pagebreak nonbreaking anchor insertdatetime advlist lists wordcount help charmap quickbars emoticons accordion",
 
     // Menubar
     menubar: "file edit view insert format tools table help",
