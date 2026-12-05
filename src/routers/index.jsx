@@ -43,10 +43,6 @@ const FooterPageCreate = lazy(
   () => import("@/pages/FooterPage/FooterPageCreate"),
 );
 const FooterPageEdit = lazy(() => import("@/pages/FooterPage/FooterPageEdit"));
-const GeneralAbout = lazy(() => import("@/pages/GeneralAbout/GeneralAbout"));
-const Innovative = lazy(() => import("@/pages/Innovative/Innovative"));
-const InnovativeAdd = lazy(() => import("@/pages/Innovative/InnovativeAdd"));
-const InnovativeEdit = lazy(() => import("@/pages/Innovative/InnovativeEdit"));
 const Social = lazy(() => import("@/pages/Social/Social"));
 const SocialCreate = lazy(() => import("@/pages/Social/SocialCreate"));
 const SocialEdit = lazy(() => import("@/pages/Social/SocialEdit"));
@@ -238,16 +234,6 @@ const router = createBrowserRouter([
           },
 
           {
-            path: "general-about-us",
-            children: [
-              {
-                path: "",
-                element: <GeneralAbout />,
-              },
-            ],
-          },
-
-          {
             path: "footer-page",
             children: [
               {
@@ -355,29 +341,6 @@ const router = createBrowserRouter([
                   {
                     path: "edit",
                     element: <UpdateSupportedBy />,
-                  },
-                ],
-              },
-            ],
-          },
-
-          {
-            path: "innovative",
-            children: [
-              {
-                path: "",
-                element: <Innovative />,
-              },
-              {
-                path: "new",
-                element: <InnovativeAdd />,
-              },
-              {
-                path: ":id",
-                children: [
-                  {
-                    path: "edit",
-                    element: <InnovativeEdit />,
                   },
                 ],
               },

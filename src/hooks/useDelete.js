@@ -3,7 +3,6 @@ import { useDeleteBlogsMutation } from "@/store/api/app/Blogs/BlogsApiSlice";
 import { useDeleteCategoryMutation } from "@/store/api/app/Category/categoryApiSlice";
 import { useDeleteFooterPageMutation } from "@/store/api/app/FooterPage/footerPageApiSlice";
 import { useDeleteGalleryMutation } from "@/store/api/app/Gallery/galleryApiSlice";
-import { useDeleteInnovativeMutation } from "@/store/api/app/Innovative/InnovativeAPiSlice";
 import { useDeleteSocialMutation } from "@/store/api/app/Social/socialApiSlice";
 import { useDeleteSubCategoryMutation } from "@/store/api/app/SubCategory/subCategoryApiSlice";
 import { useDeleteSupportedbyMutation } from "@/store/api/app/SupportedBy/supportedByApiSlice";
@@ -25,7 +24,6 @@ const useDelete = () => {
   const [deleteSocial] = useDeleteSocialMutation();
   const [deleteBlogs] = useDeleteBlogsMutation();
   const [deleteSupportedBy] = useDeleteSupportedbyMutation();
-  const [deleteInnovative] = useDeleteInnovativeMutation();
   const [deleteGallery] = useDeleteGalleryMutation();
 
   const getDeleteMutation = () => {
@@ -37,7 +35,6 @@ const useDelete = () => {
     if (pathArray.includes("social")) return deleteSocial;
     if (pathArray.includes("blogs")) return deleteBlogs;
     if (pathArray.includes("supported-by")) return deleteSupportedBy;
-    if (pathArray.includes("innovative")) return deleteInnovative;
     if (pathArray.includes("gallery")) return deleteGallery;
     return null;
   };

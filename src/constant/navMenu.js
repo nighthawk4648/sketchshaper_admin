@@ -43,17 +43,6 @@ const navMenu = (user_type, type) => [
   },
 
   {
-    title: "General About Us",
-    icon: "heroicons-outline:users",
-    child: [
-      {
-        childtitle: "General About Us",
-        childlink: "/admin/general-about-us",
-      },
-    ],
-  },
-
-  {
     title: "Footer Pages",
     icon: "heroicons-outline:users",
     child: [
@@ -110,17 +99,6 @@ const navMenu = (user_type, type) => [
       {
         childtitle: "Supported By",
         childlink: "/admin/supported-by",
-      },
-    ],
-  },
-
-  {
-    title: "Innovative",
-    icon: "mdi:world",
-    child: [
-      {
-        childtitle: "Innovative",
-        childlink: "/admin/innovative",
       },
     ],
   },
