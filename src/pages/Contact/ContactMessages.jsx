@@ -217,7 +217,7 @@ const ContactMessages = () => {
     isLoading: isImageLoading,
     isError: isImageError,
   } = useAuthedBlobUrl(
-    selectedMessage?.id,
+    selectedMessage?.id && `contact/${selectedMessage.id}/attachment?inline=1`,
     isViewModalOpen && isImageAttachment,
   );
 

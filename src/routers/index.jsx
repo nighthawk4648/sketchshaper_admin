@@ -67,6 +67,9 @@ const PatreonDashboard = lazy(() => import("@/pages/Patreon/PatreonDashboard"));
 const Members = lazy(() => import("@/pages/Members/Members"));
 const MemberDetail = lazy(() => import("@/pages/Members/MemberDetail"));
 
+// Photo searches (what visitors searched for with a photo)
+const PhotoSearches = lazy(() => import("@/pages/PhotoSearches/PhotoSearches"));
+
 // Contact
 const ContactMessages = lazy(() => import("@/pages/Contact/ContactMessages"));
 
@@ -397,6 +400,11 @@ const router = createBrowserRouter([
                 element: <MemberDetail />,
               },
             ],
+          },
+
+          {
+            path: "photo-searches",
+            element: <PhotoSearches />,
           },
 
           {

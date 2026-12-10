@@ -138,17 +138,17 @@ export const buildReplyMailto = ({
 };
 
 /**
- * Custom hook to safely fetch private attachments with Bearer token authentication.
+ * Custom hook to safely fetch a private image (path under the API url) with the admin cookie.
  * Prevents non-serializable Blobs from polluting the Redux store.
  * Automatically revokes object URLs on unmount, modal close, or ID change to prevent memory leaks.
  */
-export const useAuthedBlobUrl = (messageId, enabled = true) => {
+export const useAuthedBlobUrl = (path, enabled = true) => {
   const [blobUrl, setBlobUrl] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
 
   useEffect(() => {
-    if (!messageId || !enabled) {
+    if (!path || !enabled) {
       setBlobUrl(null);
       setIsLoading(false);
       setIsError(false);
@@ -166,7 +166,7 @@ export const useAuthedBlobUrl = (messageId, enabled = true) => {
 
       try {
         const res = await fetch(
-          `${envConfig.apiUrl}/contact/${messageId}/attachment?inline=1`,
+          `${envConfig.apiUrl}/${path}`,
           {
             credentials: "include",
             signal: abortController.signal,
@@ -199,7 +199,7 @@ export const useAuthedBlobUrl = (messageId, enabled = true) => {
         URL.revokeObjectURL(currentObjectUrl);
       }
     };
-  }, [messageId, enabled]);
+  }, [path, enabled]);
 
   return { blobUrl, isLoading, isError };
 };

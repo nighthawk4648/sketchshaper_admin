@@ -31,6 +31,7 @@ export const apiSlice = createApi({
     "supportedby",
     "members",
     "memberPayments",
+    "photoSearches",
     "contactMessages",
   ],
   baseQuery,

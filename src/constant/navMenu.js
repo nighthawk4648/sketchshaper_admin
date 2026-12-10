@@ -131,6 +131,12 @@ const navMenu = (user_type, type) => [
   },
 
   {
+    title: "Photo searches",
+    icon: "heroicons-outline:photograph",
+    link: "/admin/photo-searches",
+  },
+
+  {
     title: "SEO Analytics",
     icon: "heroicons-outline:users",
     child: [
